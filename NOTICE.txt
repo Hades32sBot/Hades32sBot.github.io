@@ -1,0 +1,14 @@
+Kartoffel TinyVoca Browser
+
+This browser demo redistributes and adapts inference artifacts from:
+Sebastian Bodza, "Kartoffel-TinyVoca-v0.1"
+https://huggingface.co/SebastianBodza/Kartoffel-TinyVoca-v0.1
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Changes made for this version: the acoustic model was exported to ONNX, the supplied
+ONNX vocoder is reused, and the bundled German dizione frontend was ported to JavaScript
+so inference can run entirely in a web browser without a server-side backend.
+
+This page also uses ONNX Runtime Web 1.23.2, licensed under the MIT License.
+ONNX Runtime copyright Microsoft Corporation.

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kartoffel TinyVoca Browser</title>
+  <meta name="description" content="Kartoffel-TinyVoca-v0.1 als vollständig browserbasierte deutsche Text-to-Speech-Demo ohne Backend.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Browser-only German TTS</p>
+        <h1>Kartoffel TinyVoca</h1>
+        <p class="lede">Eine clientseitige Version von <a href="https://huggingface.co/SebastianBodza/Kartoffel-TinyVoca-v0.1" rel="noopener">SebastianBodza/Kartoffel-TinyVoca-v0.1</a>: Phonemisierung, Akustikmodell und Vocoder laufen vollständig in deinem Browser.</p>
+      </div>
+      <div class="badge" title="Alle Berechnungen erfolgen lokal">ohne Backend</div>
+    </section>
+
+    <section class="card loader-card">
+      <div class="loader-row">
+        <div class="spinner" id="spinner" aria-hidden="true"></div>
+        <div>
+          <strong id="progressText">Initialisiere …</strong>
+          <p id="status" data-kind="info">Modelle werden geladen …</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card input-card">
+        <label for="text">Deutscher Text</label>
+        <textarea id="text" rows="8" maxlength="1500">Aber ich scherze ja nicht, es ist mein völliger Ernst: Vierundsiebzig deutsche Stimmen in unter dreißig Megabyte.</textarea>
+
+        <div class="controls">
+          <label>Stimme
+            <select id="voice"></select>
+          </label>
+          <label>Geschwindigkeit <span id="speedValue">1.00×</span>
+            <input id="speed" type="range" min="0.75" max="1.30" step="0.05" value="1.00">
+          </label>
+          <label>Pitch <span id="pitchValue">0.0 Halbtöne</span>
+            <input id="pitch" type="range" min="-4" max="4" step="0.5" value="0">
+          </label>
+          <label>Zufalls-Seed
+            <span class="seed-row"><input id="seed" type="number" value="1234" step="1"><button id="randomSeed" type="button" class="secondary">Neu</button></span>
+          </label>
+        </div>
+
+        <button id="generate" type="button" disabled>Sprache erzeugen</button>
+      </div>
+
+      <div class="card output-card">
+        <h2>Ausgabe</h2>
+        <audio id="audio" controls hidden></audio>
+        <button id="download" type="button" class="secondary" hidden>WAV herunterladen</button>
+        <p id="metrics" class="metrics">Noch keine Ausgabe.</p>
+        <details id="details" hidden>
+          <summary>Phonemsequenz anzeigen</summary>
+          <pre id="phonemes"></pre>
+        </details>
+      </div>
+    </section>
+
+    <section class="notes">
+      <h2>Hinweise</h2>
+      <ul>
+        <li>Die erste Initialisierung lädt rund 45&nbsp;MB an Modellen, WASM-Runtime und Lexikon. Danach liegt alles im Browser-Cache.</li>
+        <li>Text und Audio werden nicht an einen Server gesendet; diese statische Seite enthält die komplette Inferenzpipeline.</li>
+        <li>Die deutsche Phonemisierung ist eine JavaScript-Portierung des im Modellrepository enthaltenen dizione-Frontends inklusive Lexikon, Morphologie und BiGRU-G2P.</li>
+        <li>Modell: Sebastian Bodza, <a href="https://huggingface.co/SebastianBodza/Kartoffel-TinyVoca-v0.1" rel="noopener">Kartoffel-TinyVoca-v0.1</a>, Lizenz <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. Details stehen in der <a href="./NOTICE.txt">NOTICE.txt</a>.</li>
+      </ul>
+    </section>
+  </main>
+  <script src="./vendor/ort.wasm.min.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
