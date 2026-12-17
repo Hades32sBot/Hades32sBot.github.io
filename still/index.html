@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080f25">
+  <title>Still — A bedtime ritual</title>
+  <script type="module" crossorigin src="/still/assets/index-aQHUl94f.js"></script>
+  <link rel="stylesheet" crossorigin href="/still/assets/index-CE5EFy8H.css">
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <canvas id="air" aria-hidden="true"></canvas>
+  <header>
+    <div class="brand">
+      <svg width="36" height="34" viewBox="0 0 36 34" aria-hidden="true">
+        <path d="M18 28Q7 18 18 5Q29 18 18 28ZM18 28Q4 28 2 13Q16 14 18 28ZM18 28Q32 28 34 13Q20 14 18 28Z"/>
+      </svg>Still
+    </div>
+    <div class="tools">
+      <button id="sound" aria-label="Ambient sound" title="Ambient sound" aria-pressed="false">
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+          <path d="M3 9v4"/><path d="M7 6v10"/><path d="M11 3v16"/><path d="M15 7v8"/><path d="M19 9v4"/>
+        </svg>
+      </button>
+      <button id="info" aria-label="About this ritual" title="About this ritual">
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+          <circle cx="11" cy="11" r="9"/><path d="M11 10v5M11 6.8v.3"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+  <main>
+    <div class="moon" aria-hidden="true">
+      <svg width="96" height="88" viewBox="0 0 96 88">
+        <path d="M54 15a29 29 0 1 0 20 42A26 26 0 0 1 54 15Z"/>
+        <path d="M71 20q0 7 6 7-6 0-6 7 0-7-6-7 6 0 6-7M84 39q0 4 4 4-4 0-4 4 0-4-4-4 4 0 4-4"/>
+      </svg>
+    </div>
+    <section>
+      <h1 tabindex="-1">What’s on your mind?</h1>
+      <p id="context" hidden></p>
+      <form autocomplete="off">
+        <input type="text" placeholder="Write a thought…" aria-label="Write a thought" spellcheck="false" required>
+        <button id="submit" aria-label="Add thought" title="Add thought">
+          <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </button>
+      </form>
+      <div id="options" hidden>
+        <span role="status"></span>
+        <button id="next"></button>
+      </div>
+    </section>
+  </main>
+  <footer aria-label="Step 1 of 3"><i class="current"></i><i></i><i></i></footer>
+  <dialog aria-labelledby="guide">
+    <h2 id="guide">A moment to unwind</h2>
+    <p>Take about three minutes for each step, or go at your own pace.</p>
+    <ol>
+      <li>Write down unfinished thoughts, one at a time. Press Enter or the arrow to add each one.</li>
+      <li>Give each thought one small next step.</li>
+      <li>Reflect on a decision you made today, then let it all go.</li>
+    </ol>
+    <p>Nothing you write is saved or sent anywhere. Releasing or reloading clears this session.</p>
+    <button id="close">Got it</button>
+  </dialog>
+</body>
+</html>
