@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wie der Browser-Port funktionierte – Kartoffel TinyVoca</title>
+  <meta name="description" content="Kurze technische Zusammenfassung, wie SebastianBodza/Kartoffel-TinyVoca-v0.1 zu einer vollständig browserbasierten Demo portiert wurde.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="shell post">
+    <a class="back-link" href="./">← Zur Demo</a>
+    <article class="card post-card">
+      <p class="eyebrow">Technik-Notiz</p>
+      <h1>Wie der Browser-Port funktionierte</h1>
+      <p class="post-meta">17. Dezember 2026 · kartoffel-tinyvoca</p>
+
+      <p>Die Demo verwendet <a href="https://huggingface.co/SebastianBodza/Kartoffel-TinyVoca-v0.1" rel="noopener">SebastianBodza/Kartoffel-TinyVoca-v0.1</a>, wurde aber so umgebaut, dass Text, Phonemisierung, Akustikmodell, Vocoder und Audioausgabe vollständig im Browser ablaufen. Es gibt keinen Inferenzserver; die Seite liefert nur noch statische Dateien aus.</p>
+
+      <h2>1. Das Modell in zwei ONNX-Graphen zerlegt</h2>
+      <p>Das Originalmodell ist eine PyTorch-Implementierung mit einem gemeinsamen Forward-Pass über variablen Sequenzlängen. Für ONNX Runtime Web wurde es deshalb in zwei Graphen exportiert:</p>
+      <ul>
+        <li><strong>Akustik-Encoder:</strong> Tokens, Stress-Markierungen und Sprecher-ID ergeben die Token-Repräsentation und die vorhergesagten Dauern.</li>
+        <li><strong>Akustik-Decoder:</strong> Die nach den Dauern expandierten Token-Repräsentationen und Rauschkanäle ergeben Mel-Spektrogramm, F0, Stimmdynamik und Prosodie-Daten.</li>
+      </ul>
+      <p>Die Frame-Expansion bleibt bewusst außerhalb des ONNX-Graphs: Ihre Gewichte liegen in <code>expansion.bin</code>, die Metadaten in <code>model_meta.json</code>. Dadurch lässt sich der variable Frame-Count ohne einen monolithischen, schwer zu exportierenden Graphen steuern.</p>
+
+      <h2>2. Der Vocoder bleibt ein eigenes Modell</h2>
+      <p>Der im Repository mitgelieferte Vocoder wurde als <code>vocoder.onnx</code> weiterverwendet. Er erhält das erzeugte Mel-Spektrogramm sowie F0- und UV-Kurven und liefert die finale Wellenform. Pitch- und Geschwindigkeitsänderungen werden bereits vor dem Vocoder auf den Token-Dauern und F0-Werten angewandt.</p>
+
+      <h2>3. Der deutsche Phonemizer wurde nach JavaScript portiert</h2>
+      <p>Das Frontend basiert auf dem im Modellrepository enthaltenen <strong>dizione</strong>-Code. Statt Python zur Laufzeit einzusetzen, wurden seine Daten in browserfähige Dateien überführt:</p>
+      <ul>
+        <li>Das Lexikon als komprimierte TSV-Datei.</li>
+        <li>Die BiGRU-G2P-Tensoren als komprimiertes Binärformat mit JSON-Manifest.</li>
+        <li>Regeltabellen, Abkürzungen, Ausnahmen und Funktionenwörter als kompaktes JSON.</li>
+      </ul>
+      <p>Die Parsing-, Normalisierungs-, Morphologie- und G2P-Logik wurde in <code>phonemizer.js</code> nachgebaut. Gegen den Python-Originalcode wurde die Phonemsequenz für eine Reihe deutscher Testsätze exakt verglichen.</p>
+
+      <h2>4. Inferenz läuft über ONNX Runtime Web</h2>
+      <p>Die Modelle werden mit ONNX Runtime Web im WebAssembly-Modus geladen. Die Inferenz läuft über den Proxy-Worker, damit auch längere Generierungen die Benutzeroberfläche nicht blockieren. Audiochunks werden über die Web-Audio-API geplant und nacheinander abgespielt; bei Texten bis 4 KB werden die Abschnitte automatisch erzeugt und gestreamt.</p>
+
+      <h2>5. Numerische Prüfung vor dem Deployment</h2>
+      <p>Der Port wurde nicht nur anhand des Audioergebnisses geprüft:</p>
+      <ul>
+        <li>Token-IDs, Stress-Markierungen und vorhergesagte Dauern wurden gegen die Python-Pipeline verglichen.</li>
+        <li>Die expandierten Encoder-Repräsentationen und Mel-Ausgaben wurden numerisch abgeglichen; die beobachtete maximale Abweichung lag bei etwa <code>1,2 × 10⁻⁵</code>.</li>
+        <li>Ein Headless-Browser-Test hat die komplette Seite einschließlich Modell-Download, Phonemisierung, ONNX-Inferenz und WAV-Erzeugung durchlaufen.</li>
+      </ul>
+
+      <h2>Was bleibt eine Annäherung?</h2>
+      <p>Die Pipeline ist funktional und numerisch sehr nah am Original, aber nicht bitidentisch. Der exportierte ONNX-Vocoder enthält eigenes Rauschen, das sich nicht über den UI-Seed steuern lässt; deshalb beeinflusst der Seed vor allem die leichte Postnet-Variation. Für lange Texte erfolgt außerdem eine automatische Satz- bzw. Abschnittsaufteilung, damit Token- und Frame-Limits der Modelle eingehalten werden.</p>
+
+      <p class="post-footer"><a href="./">← Zurück zur interaktiven Demo</a></p>
+    </article>
+  </main>
+</body>
+</html>

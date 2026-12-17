@@ -77,3 +77,18 @@ pre { white-space:pre-wrap; word-break:break-word; color:#ded8bd; background:#12
 .stream-header button { padding:7px 11px; border-radius:10px; font-size:.84rem; }
 .progress-track { height:7px; border-radius:999px; overflow:hidden; background:#2a3025; margin-top:10px; }
 .progress-fill { height:100%; width:0%; border-radius:inherit; background:linear-gradient(90deg,var(--accent2),var(--accent)); transition:width .18s linear; }
+
+.post { max-width:860px; }
+.back-link { display:inline-block; color:var(--muted); text-decoration:none; font-weight:700; margin-bottom:18px; }
+.back-link:hover { color:var(--accent); }
+.post-card { padding:clamp(24px,5vw,52px); }
+.post-card h1 { font-size:clamp(2rem,5vw,3.6rem); margin:8px 0 10px; }
+.post-card h2 { font-size:1.35rem; margin:32px 0 10px; color:var(--text); }
+.post-meta { color:var(--muted); margin:0 0 24px; }
+.post-card p, .post-card li { color:var(--muted); line-height:1.7; }
+.post-card p strong, .post-card li strong { color:var(--text); }
+.post-card ul { padding-left:1.4rem; }
+.post-card li { margin:7px 0; }
+.post-card code { color:#ffe3a1; background:#12150f; border:1px solid var(--border); border-radius:7px; padding:1px 6px; font-size:.92em; }
+.post-footer { margin-top:36px; padding-top:20px; border-top:1px solid var(--border); }
+.post-footer a { color:var(--accent); font-weight:800; text-decoration:none; }
