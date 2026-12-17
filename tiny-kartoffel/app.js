@@ -195,7 +195,7 @@ function populateVoices() {
   for (const id of state.meta?.speakers ?? []) {
     const opt=document.createElement('option');
     opt.value=id; opt.textContent=speakerLabel(id);
-    if (id==='m10') opt.selected=true;
+    if (id==='s07') opt.selected=true;
     select.appendChild(opt);
   }
 }
@@ -472,7 +472,7 @@ function wireUi() {
   $('pitch').addEventListener('input',()=>{$('pitchValue').textContent=`${parseFloat($('pitch').value).toFixed(1)} Halbtöne`;});
   $('randomSeed').addEventListener('click',()=>{$('seed').value=String(Math.floor(Math.random()*1000000));});
   const select=$('voice');
-  select.innerHTML='<option value="m10">m10 (männlich)</option>';
+  select.innerHTML='<option value="s07">s07 (Studio)</option>';
   updateByteCount();
 }
 
