@@ -66,3 +66,14 @@ pre { white-space:pre-wrap; word-break:break-word; color:#ded8bd; background:#12
   .grid { grid-template-columns:1fr; }
   .controls { grid-template-columns:1fr; }
 }
+.input-meta { display:flex; justify-content:space-between; gap:12px; color:var(--muted); font-size:.82rem; margin-top:7px; }
+.input-meta [data-kind="error"] { color:var(--danger); font-weight:800; }
+.advanced { grid-column:1/-1; border:1px solid var(--border); border-radius:14px; padding:10px 12px; background:rgba(255,255,255,.015); }
+.advanced summary { color:var(--muted); font-size:.9rem; }
+.advanced[open] summary { margin-bottom:10px; }
+.advanced .hint { color:var(--muted); font-size:.8rem; line-height:1.4; margin:8px 0 0; }
+.stream-panel { border:1px solid var(--border); border-radius:15px; padding:12px; background:#12150f; margin-bottom:14px; }
+.stream-header { display:flex; align-items:center; justify-content:space-between; gap:12px; color:var(--muted); font-size:.9rem; }
+.stream-header button { padding:7px 11px; border-radius:10px; font-size:.84rem; }
+.progress-track { height:7px; border-radius:999px; overflow:hidden; background:#2a3025; margin-top:10px; }
+.progress-fill { height:100%; width:0%; border-radius:inherit; background:linear-gradient(90deg,var(--accent2),var(--accent)); transition:width .18s linear; }
