@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-visual">
   <meta name="theme-color" content="#080f25">
   <title>Still — A bedtime ritual</title>
-  <script type="module" crossorigin src="/still/assets/index-aQHUl94f.js"></script>
-  <link rel="stylesheet" crossorigin href="/still/assets/index-CE5EFy8H.css">
+  <script type="module" crossorigin src="/still/assets/index-pbFeOzfj.js"></script>
+  <link rel="stylesheet" crossorigin href="/still/assets/index-BufxQruI.css">
 </head>
 <body>
   <canvas id="scene" aria-hidden="true"></canvas>
@@ -38,12 +38,14 @@
       </svg>
     </div>
     <section>
-      <h1 tabindex="-1">What’s on your mind?</h1>
+      <h1 tabindex="-1" aria-live="polite">What’s on your mind?</h1>
       <p id="context" hidden></p>
+      <p id="reflection" hidden>You could only act on what you knew then. You don’t have to make the decision again tonight.</p>
       <form autocomplete="off">
-        <input type="text" placeholder="Write a thought…" aria-label="Write a thought" spellcheck="false" required>
+        <input type="text" placeholder="Write a thought…" aria-label="Write a thought" aria-describedby="context" spellcheck="false" required>
         <button id="submit" aria-label="Add thought" title="Add thought">
           <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          <span>Let go</span>
         </button>
       </form>
       <div id="options" hidden>
@@ -59,7 +61,7 @@
     <ol>
       <li>Write down unfinished thoughts, one at a time. Press Enter or the arrow to add each one.</li>
       <li>Give each thought one small next step.</li>
-      <li>Reflect on a decision you made today, then let it all go.</li>
+      <li>Think of a decision you made today. Notice what you couldn’t have known at the time, so you can stop second-guessing it tonight.</li>
     </ol>
     <p>Nothing you write is saved or sent anywhere. Releasing or reloading clears this session.</p>
     <button id="close">Got it</button>
