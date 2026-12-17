@@ -1,5 +1,4 @@
 import {loadGermanPhonemizer, tokenizePieces} from './phonemizer.js';
-import {loadEnglishAccentPhonemizer} from './denglish_phonemizer.js';
 import {
   MAX_INPUT_BYTES,
   DEFAULT_CHUNK_TOKENS,
@@ -83,7 +82,7 @@ async function initialize() {
       ort.env.wasm.proxy=true;
       const denglish=document.body.dataset.mode==='denglish';
       const phonemizerPromise=denglish
-        ? loadEnglishAccentPhonemizer('./denglish_data/')
+        ? import('./denglish_phonemizer.js').then(m=>m.loadEnglishAccentPhonemizer('./denglish_data/'))
         : loadGermanPhonemizer('./data/');
       const [meta,expansionBuffer,phonemizer]=await Promise.all([
         fetchJson('./models/model_meta.json'),
