@@ -1,5 +1,5 @@
-const version = 'e9e793f6dec2b4ea'
-const assets = ["assets/dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2","assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2","assets/index-CoZPLjIE.js","assets/index-FaAxSvsk.css","assets/newsreader-latin-ext-wght-normal-C-3rgBeH.woff2","assets/newsreader-latin-wght-normal-CCVVNp6i.woff2","assets/newsreader-vietnamese-wght-normal-Czsa-EzN.woff2","favicon.svg","forest.mp3","index.html","lake.mp3","manifest.webmanifest","rain.mp3","still-180.png","still-192.png","still-512.png"]
+const version = '52ad580ca75e72f3'
+const assets = ["assets/dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2","assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2","assets/index-Bq5LIkia.js","assets/index-CXEp6gmH.css","assets/newsreader-latin-ext-wght-normal-C-3rgBeH.woff2","assets/newsreader-latin-wght-normal-CCVVNp6i.woff2","assets/newsreader-vietnamese-wght-normal-Czsa-EzN.woff2","assets/noto-serif-ja-ui-C8Jw_VqB.woff2","assets/noto-serif-zh-ui-KzRr5nL0.woff2","favicon.svg","fonts/OFL.txt","forest.mp3","index.html","lake.mp3","manifest.webmanifest","rain.mp3","still-180.png","still-192.png","still-512.png"]
 const prefix = `still:${self.registration.scope}:`
 const name = prefix + version
 const urls = new Set(assets.map(path => new URL(path, self.registration.scope).href))
