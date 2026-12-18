@@ -1,13 +1,16 @@
-const version = '938e620ffdf2515a'
-const assets = ["assets/dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2","assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2","assets/index-DhpKnC1q.css","assets/index-xbv1bNzS.js","assets/newsreader-latin-ext-wght-normal-C-3rgBeH.woff2","assets/newsreader-latin-wght-normal-CCVVNp6i.woff2","assets/newsreader-vietnamese-wght-normal-Czsa-EzN.woff2","favicon.svg","forest.mp3","index.html","lake.mp3","manifest.webmanifest","rain.mp3","still-180.png","still-192.png","still-512.png"]
+const version = 'd3aadc2ef6a850d2'
+const assets = ["assets/dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2","assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2","assets/index-DhpKnC1q.css","assets/index-E3-eKMxw.js","assets/newsreader-latin-ext-wght-normal-C-3rgBeH.woff2","assets/newsreader-latin-wght-normal-CCVVNp6i.woff2","assets/newsreader-vietnamese-wght-normal-Czsa-EzN.woff2","favicon.svg","forest.mp3","index.html","lake.mp3","manifest.webmanifest","rain.mp3","still-180.png","still-192.png","still-512.png"]
 const prefix = `still:${self.registration.scope}:`
 const name = prefix + version
 const urls = new Set(assets.map(path => new URL(path, self.registration.scope).href))
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(name).then(cache =>
-    cache.addAll([...urls].map(url => new Request(url, {cache:'reload'})))
-  ))
+  event.waitUntil((async () => {
+    const cache = await caches.open(name)
+    await cache.addAll([...urls].map(url => new Request(url, {cache:'reload'})))
+    // Don't replace a working offline release until every new file is available.
+    await self.skipWaiting()
+  })())
 })
 
 self.addEventListener('activate', event => {
@@ -19,13 +22,31 @@ self.addEventListener('activate', event => {
   })())
 })
 
-// Only serve files from the build. Never cache user input or other Pages apps.
+async function navigate(request, fallback) {
+  const controller = new AbortController()
+  const timeout = setTimeout(() => controller.abort(), 3500)
+  try {
+    const response = await fetch(request, {cache:'no-store', signal:controller.signal})
+    if (response.ok) return response
+  } catch {
+    // Offline or on a slow connection: use the last complete release.
+  } finally {
+    clearTimeout(timeout)
+  }
+  return await caches.match(fallback, {cacheName:name}) || Response.error()
+}
+
+// Only handle files from the build, not other apps on the same Pages origin.
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return
   const url = new URL(event.request.url)
   if (event.request.mode === 'navigate') url.search = ''
   if (url.href === self.registration.scope) url.pathname += 'index.html'
   if (!urls.has(url.href)) return
+  if (event.request.mode === 'navigate' && url.href === self.registration.scope + 'index.html') {
+    event.respondWith(navigate(event.request, url.href))
+    return
+  }
   event.respondWith(caches.open(name).then(async cache =>
     await cache.match(url.href) || fetch(event.request)
   ))
