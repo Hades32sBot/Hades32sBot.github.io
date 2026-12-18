@@ -1,5 +1,5 @@
-const version = '690d7d7c0e72e449'
-const assets = ["assets/dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2","assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2","assets/index-Cf0yod5N.css","assets/index-DCnXcqns.js","assets/newsreader-latin-ext-wght-normal-C-3rgBeH.woff2","assets/newsreader-latin-wght-normal-CCVVNp6i.woff2","assets/newsreader-vietnamese-wght-normal-Czsa-EzN.woff2","favicon.svg","forest.mp3","index.html","lake.mp3","manifest.webmanifest","rain.mp3","still-180.png","still-192.png","still-512.png"]
+const version = '33f96174a3285b0c'
+const assets = ["assets/dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2","assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2","assets/index-B6BEogs0.css","assets/index-iB7EFaVs.js","assets/newsreader-latin-ext-wght-normal-C-3rgBeH.woff2","assets/newsreader-latin-wght-normal-CCVVNp6i.woff2","assets/newsreader-vietnamese-wght-normal-Czsa-EzN.woff2","favicon.svg","forest.mp3","index.html","lake.mp3","manifest.webmanifest","rain.mp3","still-180.png","still-192.png","still-512.png"]
 const prefix = `still:${self.registration.scope}:`
 const name = prefix + version
 const urls = new Set(assets.map(path => new URL(path, self.registration.scope).href))
