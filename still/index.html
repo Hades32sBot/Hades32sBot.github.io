@@ -4,9 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-visual">
   <meta name="theme-color" content="#080f25">
+  <link rel="manifest" href="/still/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/still/still-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/still/still-192.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/still/favicon.svg">
   <title>Still — A bedtime ritual</title>
-  <script type="module" crossorigin src="/still/assets/index-pbFeOzfj.js"></script>
-  <link rel="stylesheet" crossorigin href="/still/assets/index-BufxQruI.css">
+  <script type="module" crossorigin src="/still/assets/index-D4LPUNSy.js"></script>
+  <link rel="stylesheet" crossorigin href="/still/assets/index-DRICqMtn.css">
 </head>
 <body>
   <canvas id="scene" aria-hidden="true"></canvas>
@@ -48,6 +52,10 @@
           <span>Let go</span>
         </button>
       </form>
+      <div id="pace" hidden>
+        <time role="timer"></time>
+        <span role="status"></span>
+      </div>
       <div id="options" hidden>
         <span role="status"></span>
         <button id="next"></button>
@@ -55,9 +63,18 @@
     </section>
   </main>
   <footer aria-label="Step 1 of 3"><i class="current"></i><i></i><i></i></footer>
+  <div id="ending" hidden>
+    <button id="install" hidden>Add Still to Home Screen</button>
+    <button id="restart">Begin again</button>
+  </div>
+  <dialog id="apple" aria-labelledby="apple-title">
+    <h2 id="apple-title">Keep Still nearby</h2>
+    <p>Open this page in Safari. Tap Share, then Add to Home Screen. Turn on Open as Web App if shown, then tap Add.</p>
+    <form method="dialog"><button>Got it</button></form>
+  </dialog>
   <dialog aria-labelledby="guide">
     <h2 id="guide">A moment to unwind</h2>
-    <p>Take about three minutes for each step, or go at your own pace.</p>
+    <p>Give each step three minutes. The clock starts when you focus the first prompt. To move on early, press the same button twice.</p>
     <ol>
       <li>Write down unfinished thoughts, one at a time. Press Enter or the arrow to add each one.</li>
       <li>Give each thought one small next step.</li>
