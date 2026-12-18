@@ -9,8 +9,8 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/still/still-192.png">
   <link rel="icon" type="image/svg+xml" sizes="any" href="/still/favicon.svg">
   <title>Still — A bedtime ritual</title>
-  <script type="module" crossorigin src="/still/assets/index-D4LPUNSy.js"></script>
-  <link rel="stylesheet" crossorigin href="/still/assets/index-DRICqMtn.css">
+  <script type="module" crossorigin src="/still/assets/index-xbv1bNzS.js"></script>
+  <link rel="stylesheet" crossorigin href="/still/assets/index-DhpKnC1q.css">
 </head>
 <body>
   <canvas id="scene" aria-hidden="true"></canvas>
@@ -22,7 +22,7 @@
       </svg>Still
     </div>
     <div class="tools">
-      <button id="sound" aria-label="Ambient sound" title="Ambient sound" aria-pressed="false">
+      <button id="sound" aria-label="Soundscapes" title="Soundscapes" popovertarget="sounds">
         <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
           <path d="M3 9v4"/><path d="M7 6v10"/><path d="M11 3v16"/><path d="M15 7v8"/><path d="M19 9v4"/>
         </svg>
@@ -52,16 +52,33 @@
           <span>Let go</span>
         </button>
       </form>
-      <div id="pace" hidden>
-        <time role="timer"></time>
-        <span role="status"></span>
-      </div>
+      <div id="pace" role="status"></div>
       <div id="options" hidden>
         <span role="status"></span>
-        <button id="next"></button>
+        <button id="next" class="filling"></button>
       </div>
     </section>
   </main>
+  <aside id="sounds" popover aria-label="Soundscapes">
+    <button data-track="" aria-pressed="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM17 10l5 5m0-5-5 5"/></svg>
+      Silence
+    </button>
+    <button data-track="lake" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10q3-3 7 0t7 0q3-3 6 0M2 16q3-3 7 0t7 0q3-3 6 0"/></svg>
+      Lakeside
+    </button>
+    <button data-track="rain" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 14a4 4 0 0 1 1-8 6 6 0 0 1 11 1 4 4 0 0 1 2 7m-10 0-2 4m7-4-3 7m7-5-2 4"/></svg>
+      Soft rain
+    </button>
+    <button data-track="forest" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 5 12h3l-5 6h18l-5-6h3zM12 18v4"/></svg>
+      Night forest
+    </button>
+    <label for="volume">Volume<input type="range" id="volume" value="35" min="0" max="100"></label>
+    <div role="status"></div>
+  </aside>
   <footer aria-label="Step 1 of 3"><i class="current"></i><i></i><i></i></footer>
   <div id="ending" hidden>
     <button id="install" hidden>Add Still to Home Screen</button>
@@ -74,7 +91,7 @@
   </dialog>
   <dialog aria-labelledby="guide">
     <h2 id="guide">A moment to unwind</h2>
-    <p>Give each step three minutes. The clock starts when you focus the first prompt. To move on early, press the same button twice.</p>
+    <p>Leave a little space between thoughts. There’s no need to rush.</p>
     <ol>
       <li>Write down unfinished thoughts, one at a time. Press Enter or the arrow to add each one.</li>
       <li>Give each thought one small next step.</li>
