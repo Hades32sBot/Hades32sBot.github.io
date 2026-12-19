@@ -10,96 +10,10 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/still/still-192.png">
   <link rel="icon" type="image/svg+xml" sizes="any" href="/still/favicon.svg">
   <title>Still — A bedtime ritual</title>
-  <script type="module" crossorigin src="/still/assets/index-Bq5LIkia.js"></script>
-  <link rel="stylesheet" crossorigin href="/still/assets/index-CXEp6gmH.css">
+  <script type="module" crossorigin src="/still/assets/index-wxdozAPE.js"></script>
+  <link rel="stylesheet" crossorigin href="/still/assets/index-Cy7quhIv.css">
 </head>
 <body>
-  <canvas id="scene" aria-hidden="true"></canvas>
-  <canvas id="air" aria-hidden="true"></canvas>
-  <header>
-    <div class="brand">
-      <svg width="36" height="34" viewBox="0 0 36 34" aria-hidden="true">
-        <path d="M18 28Q7 18 18 5Q29 18 18 28ZM18 28Q4 28 2 13Q16 14 18 28ZM18 28Q32 28 34 13Q20 14 18 28Z"/>
-      </svg>Still
-    </div>
-    <div class="tools">
-      <button id="sound" data-i18n-label="soundscapes" aria-label="Soundscapes" title="Soundscapes" popovertarget="sounds">
-        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
-          <path d="M3 9v4"/><path d="M7 6v10"/><path d="M11 3v16"/><path d="M15 7v8"/><path d="M19 9v4"/>
-        </svg>
-      </button>
-      <button id="info" data-i18n-label="about" aria-label="About this ritual" title="About this ritual">
-        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
-          <circle cx="11" cy="11" r="9"/><path d="M11 10v5M11 6.8v.3"/>
-        </svg>
-      </button>
-    </div>
-  </header>
-  <main>
-    <div class="moon" aria-hidden="true">
-      <svg width="96" height="88" viewBox="0 0 96 88">
-        <path d="M54 15a29 29 0 1 0 20 42A26 26 0 0 1 54 15Z"/>
-        <path d="M71 20q0 7 6 7-6 0-6 7 0-7-6-7 6 0 6-7M84 39q0 4 4 4-4 0-4 4 0-4-4-4 4 0 4-4"/>
-      </svg>
-    </div>
-    <section>
-      <h1 tabindex="-1" aria-live="polite" data-i18n="initialHeading">What’s on your mind?</h1>
-      <p id="context" hidden></p>
-      <p id="reflection" hidden data-i18n="reflectionNote">You could only act on what you knew then. You don’t have to make the decision again tonight.</p>
-      <form autocomplete="off">
-        <input type="text" data-i18n-placeholder="writeThought" placeholder="Write a thought…" aria-label="Write a thought" aria-describedby="context" spellcheck="false" required>
-        <button id="submit" data-i18n-label="addThought" aria-label="Add thought" title="Add thought">
-          <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
-          <span data-i18n="letGo">Let go</span>
-        </button>
-      </form>
-      <div id="pace" role="status"></div>
-      <div id="options" hidden>
-        <span role="status"></span>
-        <button id="next" class="filling"></button>
-      </div>
-    </section>
-  </main>
-  <aside id="sounds" popover data-i18n-label="soundscapes" aria-label="Soundscapes">
-    <button data-track="" aria-pressed="true">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM17 10l5 5m0-5-5 5"/></svg>
-      <span data-i18n="silence">Silence</span>
-    </button>
-    <button data-track="lake" aria-pressed="false">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10q3-3 7 0t7 0q3-3 6 0M2 16q3-3 7 0t7 0q3-3 6 0"/></svg>
-      <span data-i18n="lakeside">Lakeside</span>
-    </button>
-    <button data-track="rain" aria-pressed="false">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 14a4 4 0 0 1 1-8 6 6 0 0 1 11 1 4 4 0 0 1 2 7m-10 0-2 4m7-4-3 7m7-5-2 4"/></svg>
-      <span data-i18n="softRain">Soft rain</span>
-    </button>
-    <button data-track="forest" aria-pressed="false">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 5 12h3l-5 6h18l-5-6h3zM12 18v4"/></svg>
-      <span data-i18n="nightForest">Night forest</span>
-    </button>
-    <label for="volume"><span data-i18n="volume">Volume</span><input type="range" id="volume" value="25" min="0" max="100"></label>
-    <div role="status"></div>
-  </aside>
-  <footer aria-label="Step 1 of 3"><i class="current"></i><i></i><i></i></footer>
-  <div id="ending" hidden>
-    <button id="install" hidden data-i18n="install">Add Still to Home Screen</button>
-    <button id="restart" data-i18n="restart">Begin again</button>
-  </div>
-  <dialog id="apple" aria-labelledby="apple-title">
-    <h2 id="apple-title" data-i18n="appleTitle">Keep Still nearby</h2>
-    <p data-i18n="appleInstructions">Open this page in Safari. Tap Share, then Add to Home Screen. Turn on Open as Web App if shown, then tap Add.</p>
-    <form method="dialog"><button data-i18n="gotIt">Got it</button></form>
-  </dialog>
-  <dialog aria-labelledby="guide">
-    <h2 id="guide" data-i18n="guideTitle">A moment to unwind</h2>
-    <p data-i18n="guideIntro">Leave a little space between thoughts. There’s no need to rush.</p>
-    <ol>
-      <li data-i18n="guideWrite">Write down unfinished thoughts, one at a time. Press Enter or the arrow to add each one.</li>
-      <li data-i18n="guideStep">Give each thought one small next step.</li>
-      <li data-i18n="guideReflect">Think of a decision you made today. Notice what you couldn’t have known at the time, so you can stop second-guessing it tonight.</li>
-    </ol>
-    <p data-i18n="privacy">Nothing you write is saved or sent anywhere. Releasing or reloading clears this session.</p>
-    <button id="close" data-i18n="gotIt">Got it</button>
-  </dialog>
+  <div id="app"></div>
 </body>
 </html>
