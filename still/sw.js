@@ -1,5 +1,5 @@
-const version = 'c48a1163d10110d5'
-const assets = ["assets/dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2","assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2","assets/index-Cy7quhIv.css","assets/index-wxdozAPE.js","assets/newsreader-latin-ext-wght-normal-C-3rgBeH.woff2","assets/newsreader-latin-wght-normal-CCVVNp6i.woff2","assets/newsreader-vietnamese-wght-normal-Czsa-EzN.woff2","assets/noto-serif-ja-ui-C8Jw_VqB.woff2","assets/noto-serif-zh-ui-KzRr5nL0.woff2","favicon.svg","fonts/OFL.txt","forest.mp3","index.html","lake.mp3","manifest.webmanifest","rain.mp3","still-180.png","still-192.png","still-512.png"]
+const version = 'a629830c6da8d998'
+const assets = ["assets/dm-sans-latin-ext-wght-normal-BOFOeGcA.woff2","assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2","assets/index-CXov7THN.js","assets/index-CnATXFGl.css","assets/newsreader-latin-ext-wght-normal-C-3rgBeH.woff2","assets/newsreader-latin-wght-normal-CCVVNp6i.woff2","assets/newsreader-vietnamese-wght-normal-Czsa-EzN.woff2","assets/noto-serif-ja-ui-C8Jw_VqB.woff2","assets/noto-serif-zh-ui-KzRr5nL0.woff2","favicon.svg","fonts/OFL.txt","forest.mp3","index.html","lake.mp3","manifest.webmanifest","rain.mp3","still-180.png","still-192.png","still-512.png"]
 const workerScope = self;
 const prefix = `still:${workerScope.registration.scope}:`;
 const cacheKey = prefix + version;
