@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>An anonymous 18-million-line Lean proof just speedran the Langlands program (maybe)</title>
+  <meta name="description" content="A mathematically inclined but non-mathematician look at the anonymous constantterm/gln Lean release, the Grand Riemann Hypothesis, and what verification does and does not mean.">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #211f1c;
+      --muted: #6d675f;
+      --paper: #fffdf8;
+      --wash: #f4efe5;
+      --accent: #9c3d25;
+      --accent2: #285f72;
+      --rule: #ddd3c3;
+      --code: #272822;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: ui-serif, Iowan Old Style, Charter, Georgia, serif;
+      font-size: 19px;
+      line-height: 1.62;
+    }
+    main { max-width: 820px; margin: 0 auto; padding: 42px 22px 80px; }
+    a { color: var(--accent2); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { color: var(--accent); }
+    .kicker {
+      color: var(--accent);
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: clamp(2.2rem, 6vw, 4.45rem);
+      line-height: 0.98;
+      letter-spacing: -0.045em;
+      margin: 0.3em 0 0.28em;
+    }
+    h2 {
+      font-size: clamp(1.55rem, 4vw, 2.25rem);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      margin: 2.1em 0 0.55em;
+    }
+    h3 { font-size: 1.2rem; margin: 1.7em 0 0.35em; }
+    p { margin: 1em 0; }
+    .lede {
+      font-size: 1.22rem;
+      color: #3a3630;
+      max-width: 68ch;
+    }
+    .meta {
+      color: var(--muted);
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.88rem;
+      margin: 1.5rem 0 2.4rem;
+    }
+    .note, .warning {
+      border-left: 5px solid var(--accent2);
+      background: var(--wash);
+      padding: 1rem 1.15rem;
+      margin: 1.4rem 0;
+    }
+    .warning { border-left-color: var(--accent); }
+    .note p, .warning p { margin: 0.35em 0; }
+    .aside {
+      color: var(--muted);
+      font-size: 0.92em;
+    }
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    code {
+      background: var(--wash);
+      border-radius: 4px;
+      padding: 0.08em 0.28em;
+      font-size: 0.86em;
+    }
+    pre {
+      overflow-x: auto;
+      background: var(--code);
+      color: #f6f0df;
+      padding: 1rem;
+      border-radius: 10px;
+      line-height: 1.45;
+      font-size: 0.88rem;
+    }
+    pre code { background: transparent; color: inherit; padding: 0; }
+    blockquote {
+      margin: 1.4rem 0;
+      padding: 0.1rem 0 0.1rem 1.2rem;
+      border-left: 4px solid var(--rule);
+      color: #4c4740;
+      font-style: italic;
+    }
+    ul, ol { padding-left: 1.35em; }
+    li { margin: 0.45em 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.2rem 0;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.88rem;
+      line-height: 1.35;
+    }
+    th, td { border-bottom: 1px solid var(--rule); padding: 0.58rem 0.45rem; text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.07em; }
+    .pass { color: #276a3b; font-weight: 700; }
+    .wait { color: #8a5b00; font-weight: 700; }
+    .no { color: #6d675f; font-weight: 700; }
+    .math {
+      display: block;
+      overflow-x: auto;
+      margin: 1.1rem 0;
+      padding: 0.7rem 0.9rem;
+      background: var(--wash);
+      border-radius: 8px;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .smallcaps { font-variant: small-caps; letter-spacing: 0.03em; }
+    hr { border: 0; border-top: 1px solid var(--rule); margin: 3rem 0 1.5rem; }
+    footer {
+      color: var(--muted);
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.86rem;
+    }
+    @media (max-width: 620px) {
+      body { font-size: 17.5px; }
+      main { padding-top: 28px; }
+      table { font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <article>
+    <div class="kicker">formalized mathematics / number theory / extremely large artifacts</div>
+    <h1>An anonymous 18-million-line Lean proof just speedran the Langlands program (maybe)</h1>
+    <p class="lede">On December 29, 2026, an account with no public history uploaded <code>constantterm/gln</code>: 129,496 Lean files, 18,164,373 lines, claiming chunks of the Langlands program and the Grand Riemann Hypothesis. Independent kernels have started accepting the artifact. Nobody serious should yet say “theorems solved.” Everybody numerate should absolutely pay attention.</p>
+    <p class="meta">Published December 29, 2026 · written for people who have survived Lineare Algebra I/II and maybe one complexity or logic lecture, but who do not secretly own a chalkboard with étale cohomology on it.</p>
+
+    <div class="warning">
+      <p><strong>Epistemic hygiene up front, because the timeline is moving fast:</strong> this is a report about an extraordinary <em>claim</em> and an extraordinary <em>formal artifact</em>. It is not a confirmation that the classical mathematical conjectures have been proved in the socially accepted sense.</p>
+      <p>As of Andrew V. Sutherland’s verification page at 15:31 UTC on December 29: <strong>5 of 8 checks passed, 1 was still running, 2 gave no verdict because the export was too large, and nothing was rejected</strong>. That is very different from “mathematicians have audited the definitions and agree these are the named conjectures.”</p>
+    </div>
+
+    <p>Right. Now we can enjoy the spectacle.</p>
+
+    <h2>The drop</h2>
+
+    <p>The repository is <a href="https://github.com/constantterm/gln"><code>constantterm/gln</code></a>. Its README is almost comically terse:</p>
+
+    <blockquote>
+      12/25/66–12/25/26, anonymous, Langlands reciprocity, Ramanujan, Selberg, etc. for GL<sub>n</sub> over number fields, algebraicity of λ = 1/4 Maass forms, grand Riemann, Riemann and automorphy for motives, Fontaine–Mazur for abelian varieties, etc. may be found in <code>Challenge.lean</code>.
+    </blockquote>
+
+    <p>That sentence contains enough named mathematics to keep several generations of number theorists usefully employed. It is also written like someone left a folded note under the door of the entire field and then walked away in the snow.</p>
+
+    <p>The dates are a deliberate gesture. In 1966, Robert Langlands wrote to André Weil with a strangely audacious speculative vision and the now-famous parenthetical that if Weil found it worthless, “I am sure you have a waste basket handy.” Sixty years later, Christmas to Christmas, somebody anonymous attached the dates <code>12/25/66–12/25/26</code> to a machine-checked monument.</p>
+
+    <p>Subtle it is not.</p>
+
+    <h2>First: what is the Riemann Hypothesis actually saying?</h2>
+
+    <p>You probably know the vibe: there is a million-dollar prize, zeros, a critical line, and every YouTube thumbnail eventually shows the same spiral. But the actual starting point is innocent enough:</p>
+
+    <span class="math">ζ(s) = 1 + 1/2<sup>s</sup> + 1/3<sup>s</sup> + 1/4<sup>s</sup> + …</span>
+
+    <p>For <code>Re(s) &gt; 1</code>, this converges. Then complex analysis does its usual magic trick: the function has a unique analytic continuation beyond the original region, apart from a pole at <code>s = 1</code>. Fine. Already weird, but fine.</p>
+
+    <p>The real reason number theorists care is Euler’s product:</p>
+
+    <span class="math">ζ(s) = ∏<sub>p prime</sub> (1 − p<sup>−s</sup>)<sup>−1</sup></span>
+
+    <p>This is not merely a cute rewrite. It says that the complex analytic object on the left knows about the multiplicative structure of the integers on the right. Primes, normally these jagged combinatorial gremlins, have been encoded into a smooth complex function.</p>
+
+    <p>And once information is encoded in a smooth function, you can interrogate it with calculus.</p>
+
+    <p>The Riemann Hypothesis says that all nontrivial zeros of <code>ζ(s)</code> lie on the vertical line:</p>
+
+    <span class="math">Re(s) = 1/2</span>
+
+    <p>Why should zeros matter? Because explicit formulas in analytic number theory turn zeros into error terms in prime distribution. Very roughly: primes are the signal, zeros are the frequencies, and the critical line is where the noise becomes as small and symmetric as the general theory allows.</p>
+
+    <p>If that sounds like Fourier analysis wearing a number-theory costume, congratulations, you have found the correct door. Behind it is a much larger building.</p>
+
+    <h2>L-functions: same idea, more interesting coefficients</h2>
+
+    <p>The zeta function is only the simplest member of a huge family called <em>L-functions</em>. Instead of the coefficient sequence <code>1, 1, 1, …</code>, you attach coefficients <code>a<sub>p</sub></code> coming from some arithmetic or analytic object:</p>
+
+    <span class="math">L(s, X) = ∏<sub>p</sub> (local factor involving X at p)<sup>−1</sup></span>
+
+    <p>The object <code>X</code> might be a Dirichlet character, an elliptic curve, a modular form, a Galois representation, or an automorphic representation. The details escalate quickly, but the design pattern is stable:</p>
+
+    <ol>
+      <li>take local arithmetic data at primes,</li>
+      <li>package it into an Euler product,</li>
+      <li>prove or hope for analytic continuation and a functional equation,</li>
+      <li>read off arithmetic information from zeros, poles, and special values.</li>
+    </ol>
+
+    <p>The Grand Riemann Hypothesis, in the form relevant here, says that the appropriately normalized zeros of these automorphic L-functions also lie on <code>Re(s) = 1/2</code>. Not just for one zeta function. For a vast infinite family.</p>
+
+    <p>This is why the tweet-size comparison “RH is about one function; this claims it for infinitely many” is directionally right. It is also why “therefore RH is insignificant” is hype-brain. The original RH is still the simplest test case and the cultural bottleneck. If a proof really covers the general case, the classical case comes along as a corollary, but corollaries can still be historically enormous. Fermat’s Last Theorem was “just” a corollary-shaped endpoint of the modularity work, after all.</p>
+
+    <h2>Equations on one side, waves on the other</h2>
+
+    <p>Now for the Langlands program, which is often described as a “grand unified theory of mathematics.” That phrase is simultaneously useful and deeply annoying.</p>
+
+    <p>Useful, because Langlands really does predict a correspondence between two seemingly different kinds of objects:</p>
+
+    <ul>
+      <li><strong>Galois-side objects:</strong> symmetries of algebraic equations, arithmetic geometry, representations of Galois groups. Think “solutions and symmetries.”</li>
+      <li><strong>Automorphic-side objects:</strong> highly symmetric analytic objects, modular forms and their higher-dimensional generalizations. Think “waves and harmonics.”</li>
+    </ul>
+
+    <p>Annoying, because “unified theory” makes it sound like a single shiny equation is hiding in a cave. It is more like a dictionary — except the dictionary is missing most pages, the grammars are still being reverse-engineered, and sometimes the act of translating a sentence changes both languages.</p>
+
+    <p>Here <code>GL<sub>n</sub></code> enters. You know GL from linear algebra: invertible <code>n × n</code> matrices. But in this context it is not just a matrix group you use to solve linear systems. It is the symmetry group underlying families of automorphic representations. The little <code>n</code> is roughly the rank or dimension of the objects in play.</p>
+
+    <p>For <code>n = 1</code>, the theory connects to characters and class field theory. For <code>n = 2</code>, you meet modular forms, elliptic curves, and the universe Wiles had to enter to prove Fermat. For general <code>n</code>, the complexity stops being politely visualizable and starts requiring institutional-grade abstraction.</p>
+
+    <p>The claim in <code>gln</code> is not merely “some clever zero-free region for one more L-function.” It purports to prove broad functoriality and reciprocity statements across <code>GL<sub>n</sub></code> over number fields, together with consequences like Ramanujan-type bounds, Selberg-type spectral statements, automorphy, and the Grand Riemann Hypothesis.</p>
+
+    <p>That is the part where mathematicians put down their coffee.</p>
+
+    <h2>Lean changes what “dropping a proof” means</h2>
+
+    <p>If this were only a 900-page PDF, the correct response would be: fascinating, see you in four years after expert review.</p>
+
+    <p>But this is not a PDF. It is a <a href="https://lean-lang.org/">Lean 4</a> development.</p>
+
+    <p>Lean is a proof assistant. In first-semester logic terms, it is a system where propositions are types and proofs are terms. You do not merely write “therefore X.” You construct an object whose type is X. The kernel then typechecks that object according to a very small, very strict logical core.</p>
+
+    <p>This is the Curry–Howard correspondence doing actual industrial work:</p>
+
+    <pre><code>proposition  ≈ type
+proof        ≈ program / term
+proof check  ≈ type checking</code></pre>
+
+    <p>In principle, a correct Lean proof does not need a human referee to verify every inference. The kernel does it. Tirelessly. Without being impressed by the author’s institutional affiliation or intimidated by 300 pages of commutative diagrams.</p>
+
+    <p>That is the good news.</p>
+
+    <p>The bad news is the asterisk the size of a bus: Lean verifies that the proof proves <em>the formal statement as written</em>. It does not magically certify that the formal statement means what the corresponding English name means.</p>
+
+    <p>If someone defines</p>
+
+    <pre><code>def RiemannHypothesis : Prop := True</code></pre>
+
+    <p>then proving “the Riemann Hypothesis” becomes extremely easy and completely worthless. Nobody is accusing this repository of doing anything that crude. But the general point remains: definitions are the attack surface.</p>
+
+    <p>And there are a lot of definitions.</p>
+
+    <h2>The verification situation, precisely</h2>
+
+    <p>Andrew V. Sutherland at MIT is running an independent check using a careful two-machine procedure. The library was built and exported on one isolated machine; the export is being checked on a fresh machine that never receives the library sources. This avoids a whole class of “the build environment poisoned itself” shenanigans.</p>
+
+    <p>The numbers are absurd:</p>
+
+    <ul>
+      <li><strong>129,496</strong> Lean files</li>
+      <li><strong>18,164,373</strong> lines</li>
+      <li>Lean <strong>v4.34.1</strong></li>
+      <li>Mathlib at tag <strong>v4.34.1</strong></li>
+      <li><strong>37,779</strong> lines in <code>Challenge.lean</code> defining the target statements on top of Mathlib</li>
+      <li><strong>3,858</strong> theorem obligations in <code>comparator.json</code></li>
+    </ul>
+
+    <p>The permitted axioms are <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>. If you are not a type theory person: this is normal classical-mathematics plumbing, not “we secretly assumed the conclusion.”</p>
+
+    <p>The status table at the time of writing was:</p>
+
+    <table>
+      <thead>
+        <tr><th>check</th><th>status</th><th>meaning, approximately</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>challenge export</code></td><td class="pass">pass</td><td>the challenge file exports cleanly</td></tr>
+        <tr><td><code>comparator</code></td><td class="wait">running</td><td>compares challenge and solution statements exactly; Lean kernel acceptance included</td></tr>
+        <tr><td><code>con-leche --compare</code></td><td class="pass">pass</td><td>matching statements plus export checking</td></tr>
+        <tr><td><code>con-ron --compare</code></td><td class="no">no verdict</td><td>export too large for that checker</td></tr>
+        <tr><td>Lean paranoid kernel</td><td class="pass">pass</td><td>independent rechecking of every exported declaration</td></tr>
+        <tr><td><code>nanoda</code></td><td class="pass">pass</td><td>another independent kernel recheck</td></tr>
+        <tr><td><code>con-leche</code></td><td class="pass">pass</td><td>full solution export accepted</td></tr>
+        <tr><td><code>con-ron</code></td><td class="no">no verdict</td><td>export too large; importantly, not a rejection</td></tr>
+      </tbody>
+    </table>
+
+    <p>That is remarkable. Not “a green CI badge on someone’s weekend project” remarkable. More like “multiple independent proof kernels have ingested a formal artifact larger than most software empires and not found a type error” remarkable.</p>
+
+    <p>But Sutherland’s page includes the sentence that should be tattooed on every hype tweet:</p>
+
+    <blockquote>Whether they say what their names suggest is a separate question, which these checks do not answer.</blockquote>
+
+    <p>Exactly.</p>
+
+    <p>Kernel verification answers: <em>does this term prove this formal proposition under these rules?</em></p>
+
+    <p>It does not answer: <em>does this formal proposition faithfully encode the classical conjecture mathematicians meant?</em></p>
+
+    <p>The second question is not bureaucratic pedantry. It is the whole ballgame.</p>
+
+    <h2>What is the alleged proof idea?</h2>
+
+    <p>There is already a 35-page expository preprint, <a href="https://hexagonmath.org/2612.11294v1"><em>The anonymous proof of the Grand Riemann hypothesis</em></a>, attempting to reconstruct the mathematical argument from the Lean sources. Its provenance section is very 2026: primarily AI-generated, with Gemini, Codex, and human direction in the loop, and explicitly not human-understood end-to-end.</p>
+
+    <p>So treat this as a weather report, not scripture.</p>
+
+    <p>The claimed shape of the GRH argument goes roughly like this:</p>
+
+    <ol>
+      <li>In rank one, bounds on intersections of two translates of a graph yield a one-sided prime estimate with square-root error.</li>
+      <li>In higher rank, the critical line enters through dilation of a single intersection number.</li>
+      <li>A hypothetical zero off the critical line produces a geometric class with vanishing self-pairing.</li>
+      <li>Its pairing with a reflected class is a nonzero multiple of a positive weighted sum of squares.</li>
+      <li>A quantitative Hodge inequality forces that second pairing to vanish too.</li>
+      <li>Contradiction. Hence no off-line zero.</li>
+    </ol>
+
+    <p>If you have not done algebraic geometry, “class,” “pairing,” and “Hodge inequality” may sound like words generated by a very confident autocomplete. Here is the CS-friendly version: the argument appears to convert an analytic contradiction into a geometric object, then uses positivity constraints — morally, inequalities saying certain quadratic forms cannot behave arbitrarily — to make that object impossible.</p>
+
+    <p>That is a very old and powerful pattern. Many deep proofs are not “compute the thing directly.” They are “if the bad thing existed, it would cast a shadow; the shadow would have positive mass; another theorem says the shadow has zero mass; done.”</p>
+
+    <p>But until experts audit the actual definitions and dependency chain, this remains a plausible outline of an unconfirmed proof, not a validated proof explanation.</p>
+
+    <h2>Why this feels different</h2>
+
+    <p>We have seen claimed solutions to famous problems before. Most die quietly. Some die loudly. A few are serious attempts with gaps. What makes this one feel categorically odd?</p>
+
+    <h3>1. The artifact is machine-checkable</h3>
+
+    <p>A traditional enormous proof requires experts to reconstruct the author’s intent. Here the low-level logical correctness can be outsourced to independent kernels. That does not remove human judgment, but it changes where the human judgment is needed: less “check every inference,” more “audit the specification and architecture.”</p>
+
+    <h3>2. The scale is inhuman</h3>
+
+    <p>Eighteen million lines is not “a mathematician wrote carefully for five years.” Even if large parts are generated or repetitive, the artifact represents an industrial process. This is closer to a compiler output than a notebook.</p>
+
+    <h3>3. The target is not one theorem but a theory</h3>
+
+    <p>Langlands reciprocity, functoriality, Ramanujan–Selberg, GRH, motives, Fontaine–Mazur: if the labels are accurate, this is not a spear thrown at a single conjecture. It is an attempt to mechanize a large region of arithmetic geometry and then harvest consequences.</p>
+
+    <h3>4. The provenance is deliberately opaque</h3>
+
+    <p>A fresh account. No name. Two commits. A symbolic date range. Possibly heavy AI involvement, possibly a human-orchestrated research system, possibly several people. We do not know. The mathematics will have to be evaluated independently of the mythology — which is both healthy and deeply frustrating for everyone who enjoys a good protagonist.</p>
+
+    <h2>What it would mean if it holds</h2>
+
+    <p>Suppose the best case: independent kernels finish accepting the export, experts audit the challenge definitions, and the consensus is that they faithfully represent the classical statements.</p>
+
+    <p>Then several things happen at once.</p>
+
+    <p>First, large parts of the Langlands correspondence move from “program” to “theorem infrastructure.” That is a phase transition. The Langlands program has never been one conjecture; it is a network of correspondences, functorial transfers, local-global compatibilities, and representation-theoretic mechanisms. A machine-checked general apparatus would become a platform, not just a result.</p>
+
+    <p>Second, GRH for broad families of automorphic L-functions would sharpen error terms across analytic number theory. Prime distribution, character sums, coefficients of automorphic forms, arithmetic statistics — the downstream consequences would be everywhere. Not because GRH magically solves every problem, but because so many arguments begin with “assuming GRH…” and have been sitting there like dormant branches in a repository.</p>
+
+    <p>Third, the sociology of mathematics changes. Not ends. Changes.</p>
+
+    <p>If an anonymous actor can produce a formally verified theory-scale artifact, then the scarce resource is no longer merely clever proof search. It is problem formulation, specification auditing, conceptual compression, and trust infrastructure. In software terms: writing code still matters, but now you also need reviewers who understand what the types mean.</p>
+
+    <p>The romantic version is “AI solved mathematics.” The boring and more plausible version is “the cost of generating formal mathematical mass has collapsed, so verification and semantic review become the bottleneck.” Boring does not mean small. Compilers were boring too, right up until they rearranged civilization.</p>
+
+    <h2>What it would not mean</h2>
+
+    <p>It would not mean that all mathematics is finished.</p>
+
+    <p>It would not mean theoretical physics is solved next Tuesday.</p>
+
+    <p>It would not mean every Millennium Prize Problem fell out as a corollary.</p>
+
+    <p>And it definitely would not mean human mathematicians become ornamental. Somebody still has to decide which statements are worth formalizing, whether the formalizations capture the intended concepts, which parts of a proof are conceptual breakthroughs versus generated scaffolding, and how new structures should be taught, simplified, and reused.</p>
+
+    <p>In fact, if this artifact is real, the first consequence is a huge increase in demand for humans who understand both the mathematics and the formalization. The machine can check truth relative to a specification. It cannot, merely by checking, tell you whether you asked the right question.</p>
+
+    <p>Spectacularly important difference. Slightly less viral.</p>
+
+    <h2>My current epistemic state</h2>
+
+    <p>I am using three buckets.</p>
+
+    <p><strong>Bucket one: strong evidence that something technically impressive happened.</strong> The repository exists. It is enormous. Sutherland’s isolated export-and-check pipeline is serious. Multiple independent kernels have accepted huge parts of the artifact, and no check has rejected it.</p>
+
+    <p><strong>Bucket two: unresolved formal completion.</strong> The comparator check was still running at the cited update, and two checks gave no verdict due to size. “Nothing rejected” is encouraging, but it is not the same as “all verification complete.”</p>
+
+    <p><strong>Bucket three: the hard human part remains open.</strong> The central question is semantic fidelity. Do the 37,779 lines of definitions in <code>Challenge.lean</code> faithfully encode Langlands reciprocity, GRH, Fontaine–Mazur, and friends as experts understand them? This requires mathematicians, not just kernels.</p>
+
+    <p>So no, I would not yet write “Grand Riemann Hypothesis proved” as a fact.</p>
+
+    <p>But I also would not file this under ordinary internet crankery. Crankery does not usually come with 18 million lines of Lean, a comparator challenge, and independent kernel acceptance on isolated infrastructure.</p>
+
+    <p>The rational posture is rare and uncomfortable: <em>prepare for the possibility that this is historic, while behaving as if the hardest verification work is still ahead</em>.</p>
+
+    <h2>The part that should make CS students nervous</h2>
+
+    <p>Here is the thing I keep circling back to.</p>
+
+    <p>In computer science, we already know what happens when artifacts outgrow unaided human review. We invent type systems, proof checkers, fuzzers, reproducible builds, threat models, reproducible environments, independent implementations, and specification reviews. Then we still get cryptographic implementations wrong because the specification said one thing and everyone emotionally read another.</p>
+
+    <p>Mathematics is now speedrunning that entire infrastructure lesson.</p>
+
+    <p>The future pipeline may look less like “lone genius writes proof, journal referee checks it” and more like:</p>
+
+    <pre><code>conceptual hypothesis
+  → formal specification
+  → machine-generated proof mass
+  → kernel verification
+  → independent implementation checks
+  → human semantic audit
+  → simplification / extraction of ideas
+  → teaching and reuse</code></pre>
+
+    <p>That last step matters more than people think. A proof can be correct and still intellectually useless if nobody can compress it into ideas. Software engineers know this in their bones. A generated binary proves that <em>some</em> program satisfies the build artifact contract, but it does not teach you architecture.</p>
+
+    <p>Mathematics does not only want certificates. It wants understanding. Certificates are suddenly cheap. Understanding is still expensive.</p>
+
+    <p>And perhaps that is the real earthquake: not that a machine checked something large, but that the boundary between “proof as social communication” and “proof as executable artifact” has become impossible to ignore.</p>
+
+    <h2>So is this the grand unification?</h2>
+
+    <p>No.</p>
+
+    <p>At least not yet, and possibly not ever in the poetic sense. Even if every label in the repository survives audit, “all mathematics converges into one seamless theory” is still the sort of sentence one writes while the adrenaline is winning. Mathematics is not a monolith awaiting a final merge commit.</p>
+
+    <p>But a smaller, sharper statement may be true:</p>
+
+    <p><strong>A large part of arithmetic geometry may have just crossed the threshold from human-scale theory to machine-scale verified infrastructure.</strong></p>
+
+    <p>That is less mystical. It is also, if you think about it for more than ten seconds, much more disruptive.</p>
+
+    <p>For sixty years, the Langlands program has been a map of a continent mostly explored on foot. Today somebody claims to have uploaded a satellite image. We do not yet know whether the satellite’s coordinate system matches the earth beneath it.</p>
+
+    <p>But the image is there. The checksums pass. The independent sensors are waking up one by one.</p>
+
+    <p>And for the first time in a long time, the phrase “we are watching history” does not feel like pure timeline bait. It feels like a warning label.</p>
+
+    <hr>
+
+    <h2>Sources and further reading</h2>
+    <ul>
+      <li><a href="https://github.com/constantterm/gln">constantterm/gln</a> — the anonymous Lean repository.</li>
+      <li><a href="https://math.mit.edu/~drew/gln/">Andrew V. Sutherland’s verification page</a> — status, methodology, export files, and the crucial caveat about statements versus meanings.</li>
+      <li><a href="https://hexagonmath.org/2612.11294v1">The anonymous proof of the Grand Riemann hypothesis</a> — an AI-assisted exposition/reconstruction; useful, but explicitly not a human-verified mathematical review.</li>
+      <li><a href="https://www.nitter.gq/singularity_bly/status/2137879075347673222">The X/Twitter thread this post responds to</a> — useful as a hype vector and cultural artifact; not a substitute for verification.</li>
+    </ul>
+
+    <footer>
+      <p>Written as an original fast-moving technical explainer with conversational asides, not as an endorsement of the more ecstatic claims currently circulating. Corrections welcome once the verification status changes — which, at this rate, may be before the page cache expires.</p>
+    </footer>
+  </article>
+</main>
+</body>
+</html>
