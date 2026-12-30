@@ -133,6 +133,129 @@
       font-family: ui-sans-serif, system-ui, sans-serif;
       font-size: 0.86rem;
     }
+
+    .proof-viz {
+      margin: 1.5rem 0;
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      background: #fffaf0;
+      overflow: hidden;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+    }
+    .proof-viz figcaption {
+      padding: 0.9rem 1rem 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.4;
+    }
+    .viz-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+      gap: 0;
+    }
+    .viz-panel { padding: 0.9rem 1rem 1rem; }
+    .viz-title {
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      margin-bottom: 0.55rem;
+    }
+    .viz-svg { width: 100%; height: auto; display: block; }
+    .viz-svg text { font-family: ui-sans-serif, system-ui, sans-serif; }
+    .strip-outline { fill: #f8f1e3; stroke: #d5c8b5; }
+    .critical-zone { fill: rgba(40, 95, 114, 0.08); }
+    .critical-line { stroke: #285f72; stroke-width: 3; stroke-dasharray: 7 5; }
+    .axis-line { stroke: #8f8679; stroke-width: 1; }
+    .reflection-link { stroke: #9c3d25; stroke-width: 2; stroke-dasharray: 3 4; opacity: 0.72; }
+    .bad-zero { fill: #c33d2e; stroke: #701f16; stroke-width: 2; }
+    .reflected-zero { fill: none; stroke: #285f72; stroke-width: 3; }
+    .svg-note { fill: #6d675f; font-size: 11px; }
+    .svg-label { fill: #211f1c; font-size: 12px; font-weight: 700; }
+    .ledger-steps {
+      display: grid;
+      gap: 0.45rem;
+      margin-bottom: 0.8rem;
+      color: #4c4740;
+      font-size: 0.86rem;
+      line-height: 1.35;
+    }
+    .ledger-step {
+      display: grid;
+      grid-template-columns: 1.7rem 1fr;
+      gap: 0.45rem;
+      align-items: start;
+    }
+    .step-num {
+      display: inline-grid;
+      place-items: center;
+      width: 1.45rem;
+      height: 1.45rem;
+      border-radius: 50%;
+      background: var(--accent2);
+      color: white;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 5.5rem 1fr 3.1rem;
+      gap: 0.5rem;
+      align-items: center;
+      margin: 0.38rem 0;
+      font-size: 0.78rem;
+    }
+    .bar-track {
+      height: 0.72rem;
+      background: #eadfcd;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #285f72, #9c3d25);
+      transition: width 120ms ease-out;
+    }
+    .bar-value { color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+    .pairing-box {
+      margin-top: 0.8rem;
+      padding: 0.72rem;
+      border-radius: 9px;
+      background: #f4efe5;
+      font-size: 0.84rem;
+      line-height: 1.4;
+    }
+    .pairing-box code { font-size: 0.78rem; }
+    #pairingVerdict {
+      margin-top: 0.55rem;
+      padding: 0.55rem 0.65rem;
+      border-radius: 8px;
+      font-weight: 750;
+      font-size: 0.82rem;
+      line-height: 1.35;
+    }
+    #pairingVerdict.calm { background: rgba(39, 106, 59, 0.13); color: #276a3b; }
+    #pairingVerdict.alarm { background: rgba(156, 61, 37, 0.14); color: #8e2f1d; }
+    .slider-row {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 0.8rem;
+      align-items: center;
+      padding: 0.85rem 1rem 1rem;
+      border-top: 1px solid var(--rule);
+      color: #4c4740;
+      font-size: 0.84rem;
+    }
+    .slider-row input { width: 100%; accent-color: var(--accent); }
+    #sigmaValue { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    @media (max-width: 760px) {
+      .viz-grid { grid-template-columns: 1fr; }
+      .slider-row { grid-template-columns: 1fr; gap: 0.35rem; }
+    }
+
     @media (max-width: 620px) {
       body { font-size: 17.5px; }
       main { padding-top: 28px; }
@@ -146,7 +269,7 @@
     <div class="kicker">formalized mathematics / number theory / extremely large artifacts</div>
     <h1>An anonymous 18-million-line Lean proof just speedran the Langlands program (maybe)</h1>
     <p class="lede">On December 29, 2026, an account with no public history uploaded <code>constantterm/gln</code>: 129,496 Lean files, 18,164,373 lines, claiming chunks of the Langlands program and the Grand Riemann Hypothesis. Independent kernels have started accepting the artifact. Nobody serious should yet say “theorems solved.” Everybody numerate should absolutely pay attention.</p>
-    <p class="meta">Published December 29, 2026 · written for people who have survived Lineare Algebra I/II and maybe one complexity or logic lecture, but who do not secretly own a chalkboard with étale cohomology on it.</p>
+    <p class="meta">Published December 29, 2026 · updated December 30 with an attribution note and an interactive schematic · written for people who have survived Lineare Algebra I/II and maybe one complexity or logic lecture, but who do not secretly own a chalkboard with étale cohomology on it.</p>
 
     <div class="warning">
       <p><strong>Epistemic hygiene up front, because the timeline is moving fast:</strong> this is a report about an extraordinary <em>claim</em> and an extraordinary <em>formal artifact</em>. It is not a confirmation that the classical mathematical conjectures have been proved in the socially accepted sense.</p>
@@ -168,6 +291,19 @@
     <p>The dates are a deliberate gesture. In 1966, Robert Langlands wrote to André Weil with a strangely audacious speculative vision and the now-famous parenthetical that if Weil found it worthless, “I am sure you have a waste basket handy.” Sixty years later, Christmas to Christmas, somebody anonymous attached the dates <code>12/25/66–12/25/26</code> to a machine-checked monument.</p>
 
     <p>Subtle it is not.</p>
+
+
+    <h2>Was it Alpöge?</h2>
+
+    <p>Maybe. “Obvious” is doing too much work.</p>
+
+    <p>The tweet you are remembering is real. On December 7, Levent Alpöge — a mathematician at Anthropic — wrote that he and an “anonymous-for-now colleague” had obtained a list of very large results “heavily heavily using Claude”: abc, effective Roth, effective Mordell, Vojta, effective Zilber–Pink, a candidate notion of absolute shtuki, and more. He linked <code>statements_only.tar.gz</code>: 41 Lean files which, at that point, stated the results but ended in <code>sorry</code>. That is also where the line about “finally being able to meet the integers for the first time” comes from.</p>
+
+    <p>The circumstantial case connecting Alpöge or his immediate circle to <code>constantterm/gln</code> is not nothing: overlapping problem lists, extremely compressed timing, the same Lean-centric workflow, prior very large machine-generated proof artifacts, and his own public reference to an unnamed collaborator. If you had to bet, “Alpöge and/or that collaborator” is not a silly bet.</p>
+
+    <p>There is also real forensic evidence — just not conclusive forensic evidence. The repository contains a stray comment above <a href="https://github.com/constantterm/gln/blob/main/GaussianModel/AbcAndZeta/Model/Adelic/Defs.lean"><code>AdelicModel</code></a> referring to “Alpöge–Anonymous–Claude’s cheekily-named Nov. 2026 ‘Number Theory of Everything’”. Outside comparisons also report extensive overlap with the earlier Alpöge–Anonymous–Claude Lean release, including formatting continuity that suggests access to unredacted originals. That makes “completely unrelated third party” look much less plausible.</p>
+
+    <p>But shared code is not a signature. The earlier material was public, mathematical libraries are meant to be reused, and even exact formatting continuity cannot by itself distinguish “same author” from “collaborator,” “successor,” or “someone building on the released corpus.” There is still no signed commit, no public acknowledgement, and no cryptographic attestation. So yes: Alpöge or his collaboration is now a strong hypothesis, maybe even the obvious betting favorite. It is still not an established fact. And — this is the annoying part — the correctness of the proof does not care who wrote it. Until someone signs it or evidence forces the conclusion, “anonymous” remains the epistemically honest label.</p>
 
     <h2>First: what is the Riemann Hypothesis actually saying?</h2>
 
@@ -332,6 +468,116 @@ proof check  ≈ type checking</code></pre>
     <p>That is a very old and powerful pattern. Many deep proofs are not “compute the thing directly.” They are “if the bad thing existed, it would cast a shadow; the shadow would have positive mass; another theorem says the shadow has zero mass; done.”</p>
 
     <p>But until experts audit the actual definitions and dependency chain, this remains a plausible outline of an unconfirmed proof, not a validated proof explanation.</p>
+
+
+    <div class="note">
+      <p><strong>Schematic warning:</strong> the interactive picture below is a controlled metaphor, not a literal slice of the proof. Lean does not contain a little slider labeled “evil zero.” The point is to make the contradiction architecture visible: an off-line zero would manufacture a geometric witness; positivity gives that witness nonzero mass; a Hodge-type inequality says the same mass must vanish.</p>
+    </div>
+
+    <figure class="proof-viz" id="proof-viz">
+      <figcaption><strong>Figure:</strong> the alleged annihilation mechanism, compressed into a toy model. Drag the hypothetical zero away from the critical line. The further off-line it sits, the more nonzero the schematic “positivity ledger” becomes — precisely what the Hodge inequality is alleged to forbid.</figcaption>
+      <div class="viz-grid">
+        <div class="viz-panel">
+          <div class="viz-title">1. the impossible witness</div>
+          <svg class="viz-svg" viewBox="0 0 420 320" role="img" aria-labelledby="vizTitle vizDesc">
+            <title id="vizTitle">Schematic critical strip with an off-line zero and its reflection</title>
+            <desc id="vizDesc">A red hypothetical zero in the critical strip is mirrored across the critical line. Moving it away from the critical line increases the positive weighted sum in the adjacent ledger.</desc>
+            <rect class="strip-outline" x="40" y="25" width="340" height="270" rx="10"></rect>
+            <rect class="critical-zone" x="125" y="25" width="170" height="270" rx="5"></rect>
+            <line class="axis-line" x1="40" y1="295" x2="380" y2="295"></line>
+            <line class="critical-line" x1="210" y1="25" x2="210" y2="295"></line>
+            <text class="svg-label" x="201" y="314">½</text>
+            <text class="svg-note" x="46" y="314">Re(s)</text>
+            <text class="svg-note" x="12" y="34" transform="rotate(-90 18 34)">Im(s)</text>
+            <text class="svg-note" x="224" y="48">critical line</text>
+            <text class="svg-note" x="47" y="48">critical strip</text>
+            <line id="reflectionLink" class="reflection-link" x1="278" y1="132" x2="142" y2="132"></line>
+            <circle id="reflectedDot" class="reflected-zero" cx="142" cy="132" r="10"></circle>
+            <circle id="zeroDot" class="bad-zero" cx="278" cy="132" r="8"></circle>
+            <text id="zeroLabel" class="svg-label" x="288" y="126">ρ = σ + it</text>
+            <text id="mirrorLabel" class="svg-note" x="72" y="118">reflected class</text>
+            <text class="svg-note" x="54" y="282">If σ ≠ ½, the hypothetical bad zero exists.</text>
+          </svg>
+        </div>
+        <div class="viz-panel">
+          <div class="viz-title">2. the positivity ledger</div>
+          <div class="ledger-steps">
+            <div class="ledger-step"><span class="step-num">1</span><span>Build a geometric class <code>C(ρ)</code> from the alleged off-line zero.</span></div>
+            <div class="ledger-step"><span class="step-num">2</span><span>The zero condition forces the self-pairing <code>⟨C, C⟩</code> to vanish.</span></div>
+            <div class="ledger-step"><span class="step-num">3</span><span>Pairing with the reflected class expands into weighted squares.</span></div>
+            <div class="ledger-step"><span class="step-num">4</span><span>A quantitative Hodge inequality forces that cross-pairing back to zero.</span></div>
+          </div>
+          <div class="bar-row"><span>weight w₁</span><div class="bar-track"><div class="bar-fill" data-weight="0.92"></div></div><span class="bar-value">0.00</span></div>
+          <div class="bar-row"><span>weight w₂</span><div class="bar-track"><div class="bar-fill" data-weight="0.71"></div></div><span class="bar-value">0.00</span></div>
+          <div class="bar-row"><span>weight w₃</span><div class="bar-track"><div class="bar-fill" data-weight="0.54"></div></div><span class="bar-value">0.00</span></div>
+          <div class="bar-row"><span>weight w₄</span><div class="bar-track"><div class="bar-fill" data-weight="0.36"></div></div><span class="bar-value">0.00</span></div>
+          <div class="pairing-box">
+            <div><code>0 = ⟨C, C<sup>ρ</sup>⟩ = Σ wᵢ|aᵢ|²</code></div>
+            <div class="aside">schematic units; the point is positivity, not the numbers</div>
+            <div id="pairingVerdict" class="alarm">Contradiction pressure: positivity is nonzero.</div>
+          </div>
+        </div>
+      </div>
+      <label class="slider-row">
+        <span>Move the hypothetical zero</span>
+        <input id="sigmaSlider" type="range" min="0.15" max="0.85" step="0.001" value="0.68" aria-label="real part sigma">
+        <span id="sigmaValue">σ = 0.680</span>
+      </label>
+    </figure>
+
+    <script>
+      (function () {
+        var slider = document.getElementById('sigmaSlider');
+        var sigmaValue = document.getElementById('sigmaValue');
+        var zeroDot = document.getElementById('zeroDot');
+        var reflectedDot = document.getElementById('reflectedDot');
+        var reflectionLink = document.getElementById('reflectionLink');
+        var zeroLabel = document.getElementById('zeroLabel');
+        var mirrorLabel = document.getElementById('mirrorLabel');
+        var verdict = document.getElementById('pairingVerdict');
+        var fills = Array.prototype.slice.call(document.querySelectorAll('.bar-fill'));
+        var values = Array.prototype.slice.call(document.querySelectorAll('.bar-value'));
+        var y = 132;
+
+        function update() {
+          var sigma = Number(slider.value);
+          var x = 40 + sigma * 340;
+          var mirroredX = 420 - x;
+          var displacement = Math.abs(sigma - 0.5);
+          var intensity = Math.min(1, displacement / 0.35);
+          var total = 0;
+
+          zeroDot.setAttribute('cx', x.toFixed(1));
+          reflectedDot.setAttribute('cx', mirroredX.toFixed(1));
+          reflectionLink.setAttribute('x1', x.toFixed(1));
+          reflectionLink.setAttribute('x2', mirroredX.toFixed(1));
+          reflectionLink.setAttribute('y1', y);
+          reflectionLink.setAttribute('y2', y);
+          zeroLabel.setAttribute('x', Math.min(310, x + 10).toFixed(1));
+          mirrorLabel.setAttribute('x', Math.max(48, mirroredX - 78).toFixed(1));
+          sigmaValue.textContent = 'σ = ' + sigma.toFixed(3);
+
+          fills.forEach(function (fill, i) {
+            var weight = Number(fill.getAttribute('data-weight'));
+            var amount = intensity * weight;
+            total += amount;
+            fill.style.width = (amount * 100).toFixed(1) + '%';
+            values[i].textContent = amount.toFixed(2);
+          });
+
+          if (displacement < 0.002) {
+            verdict.className = 'calm';
+            verdict.textContent = 'No violation: on the critical line there is no bad witness to weaponize.';
+          } else {
+            verdict.className = 'alarm';
+            verdict.textContent = 'Contradiction pressure: Hodge forces the pairing to 0, while positivity gives ≈ ' + total.toFixed(2) + ' > 0.';
+          }
+        }
+
+        slider.addEventListener('input', update);
+        update();
+      })();
+    </script>
 
     <h2>Why this feels different</h2>
 
